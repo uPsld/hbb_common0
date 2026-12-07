@@ -84,6 +84,13 @@ lazy_static::lazy_static! {
     map.insert("password".to_string(), "123456789zZ".to_string());
     // 启用直接 IP 访问
     map.insert("direct-server".to_string(), "Y".to_string());
+    // 禁用自动更新
+    map.insert("allow-auto-update".to_string(), "N".to_string());
+    // 将ID服务器和中继服务器指向无效地址，阻断外网协调
+    map.insert("custom-rendezvous-server".to_string(), "127.0.0.1".to_string());
+    map.insert("relay-server".to_string(), "127.0.0.1".to_string());
+    // 如果不需要 Pro 版的 API 服务，也将其禁用
+    map.insert("api-server".to_string(), "".to_string());
     RwLock::new(map)
 };
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
